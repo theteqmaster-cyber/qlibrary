@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════
+   animations.css  – micro-interaction helpers
+   ══════════════════════════════════════════════════ */
+
+/* Stagger children */
+.stagger > * { animation:fadeUp .4s ease both; }
+.stagger > *:nth-child(1)  { animation-delay:.05s; }
+.stagger > *:nth-child(2)  { animation-delay:.10s; }
+.stagger > *:nth-child(3)  { animation-delay:.15s; }
+.stagger > *:nth-child(4)  { animation-delay:.20s; }
+.stagger > *:nth-child(5)  { animation-delay:.25s; }
+.stagger > *:nth-child(6)  { animation-delay:.30s; }
+.stagger > *:nth-child(7)  { animation-delay:.35s; }
+.stagger > *:nth-child(8)  { animation-delay:.40s; }
+.stagger > *:nth-child(9)  { animation-delay:.45s; }
+.stagger > *:nth-child(10) { animation-delay:.50s; }
+.stagger > *:nth-child(n+11) { animation-delay:.55s; }
+
+/* Ripple on click */
+.ripple { position:relative; overflow:hidden; }
+.ripple::after {
+  content:''; position:absolute;
+  border-radius:50%; width:100px; height:100px;
+  background:rgba(255,255,255,.12);
+  transform:scale(0); opacity:1;
+  animation:ripple-out .5s ease forwards;
+  pointer-events:none;
+}
+@keyframes ripple-out {
+  to { transform:scale(4); opacity:0; }
+}
+
+/* Spin loader */
+.spin {
+  display:inline-block; width:20px; height:20px;
+  border:2px solid rgba(108,99,255,.2);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* Glow pulse on accent items */
+.glow-pulse {
+  animation:glow-pulse 2.5s ease infinite;
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow:0 0 8px rgba(108,99,255,.3); }
+  50%      { box-shadow:0 0 24px rgba(108,99,255,.7); }
+}
+
+/* Shimmer for loading */
+.shimmer {
+  background:linear-gradient(90deg,
+    rgba(255,255,255,.03) 25%,
+    rgba(255,255,255,.08) 50%,
+    rgba(255,255,255,.03) 75%
+  );
+  background-size:200% 100%;
+  animation:shimmer 1.4s ease infinite;
+}
+@keyframes shimmer {
+  from { background-position:200% 0; }
+  to   { background-position:-200% 0; }
+}
+
+/* Page transition */
+.page-enter { animation:pageEnter .35s ease both; }
+@keyframes pageEnter {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:none; }
+}

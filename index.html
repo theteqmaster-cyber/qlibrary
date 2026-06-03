@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Q-Library — your personal Study Vault reader. Browse, search and read notes and PDFs from Notak's StudyHub.">
+  <title>Q-Library | Study Vault Reader</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236c63ff'/><text y='22' x='6' font-size='18'>📚</text></svg>">
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<div id="app">
+
+  <!-- ══════════════════ SIDEBAR ══════════════════ -->
+  <aside id="sidebar" role="navigation" aria-label="Library navigation">
+
+    <!-- Logo — click to toggle collapse -->
+    <div class="sidebar-logo" id="sidebar-toggle" role="button" tabindex="0"
+         aria-label="Toggle sidebar" title="Click to collapse/expand sidebar">
+      <div class="logo-icon" aria-hidden="true">📚</div>
+      <div class="sidebar-logo-text">
+        <h1>Q-Library</h1>
+        <span class="sidebar-sub">Notak Study Vault Reader</span>
+      </div>
+    </div>
+
+    <!-- Sidebar search -->
+    <div class="sidebar-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <label for="sidebar-search-input" class="sr-only">Filter folders</label>
+      <input id="sidebar-search-input" type="search"
+             placeholder="Filter folders…" autocomplete="off" spellcheck="false">
+    </div>
+
+    <!-- Navigation tree -->
+    <nav class="sidebar-nav">
+      <div id="folder-tree" class="stagger">
+        <div class="nav-section-title">Study Vault</div>
+        <div class="skeleton shimmer" style="height:34px;border-radius:8px;margin-bottom:4px"></div>
+        <div class="skeleton shimmer" style="height:34px;border-radius:8px;margin-bottom:4px;animation-delay:.1s"></div>
+        <div class="skeleton shimmer" style="height:34px;border-radius:8px;margin-bottom:4px;animation-delay:.2s"></div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      Q-Library · an extension of Notak
+    </div>
+  </aside>
+
+  <!-- ══════════════════ MAIN ══════════════════ -->
+  <main id="main">
+
+    <!-- Topbar -->
+    <header id="topbar">
+      <button id="menu-btn" class="topbar-menu-btn" aria-label="Toggle sidebar">☰</button>
+      <div id="topbar-title">All Documents</div>
+
+      <div class="topbar-search" role="search">
+        <span class="ts-icon" aria-hidden="true">🔍</span>
+        <label for="topbar-search-input" class="sr-only">Search documents</label>
+        <input id="topbar-search-input" type="search"
+               placeholder="Search all documents…"
+               autocomplete="off" spellcheck="false">
+      </div>
+
+      <!-- Type filter chips -->
+      <div class="filter-chips" role="group" aria-label="File type filter">
+        <button id="filter-all" class="chip active" aria-pressed="true">All</button>
+        <button id="filter-md"  class="chip" aria-pressed="false">📝 Notes</button>
+        <button id="filter-pdf" class="chip" aria-pressed="false">📄 PDFs</button>
+      </div>
+
+      <!-- Focus mode button -->
+      <button id="focus-mode-btn" class="focus-btn" title="Enter Focus / Study Mode" aria-label="Focus mode">
+        <span>🎯</span><span>Focus</span>
+      </button>
+    </header>
+
+    <!-- Scrollable content -->
+    <div id="content">
+
+      <!-- Stats bar -->
+      <section id="stats-bar" aria-label="Vault statistics">
+        <div class="stat-card" style="animation-delay:.05s">
+          <div class="stat-icon purple" aria-hidden="true">📚</div>
+          <div>
+            <div class="stat-label">Total Documents</div>
+            <div class="stat-value" id="stat-total">—</div>
+          </div>
+        </div>
+        <div class="stat-card" style="animation-delay:.1s">
+          <div class="stat-icon teal" aria-hidden="true">📝</div>
+          <div>
+            <div class="stat-label">Markdown Notes</div>
+            <div class="stat-value" id="stat-md">—</div>
+          </div>
+        </div>
+        <div class="stat-card" style="animation-delay:.15s">
+          <div class="stat-icon rose" aria-hidden="true">📄</div>
+          <div>
+            <div class="stat-label">PDF Documents</div>
+            <div class="stat-value" id="stat-pdf">—</div>
+          </div>
+        </div>
+        <div class="stat-card" style="animation-delay:.2s">
+          <div class="stat-icon amber" aria-hidden="true">📁</div>
+          <div>
+            <div class="stat-label">Study Folders</div>
+            <div class="stat-value" id="stat-folders">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- File section -->
+      <section aria-label="Document listing">
+        <div class="section-head">
+          <div>
+            <h2><span class="sh-icon" aria-hidden="true">🗂</span> <span id="section-title">All Documents</span></h2>
+            <div class="section-sub" id="section-sub"></div>
+          </div>
+        </div>
+        <div id="file-grid" class="stagger"></div>
+        <nav id="pagination" aria-label="Page navigation"></nav>
+      </section>
+
+    </div><!-- /content -->
+  </main>
+</div><!-- /app -->
+
+<!-- ══════════════════ READER MODAL ══════════════════ -->
+<div id="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <div id="reader-modal">
+    <div id="reader-topbar">
+      <span id="reader-badge" class="reader-badge md">MD</span>
+      <span id="reader-title">Document</span>
+      <button id="reader-close" class="reader-close" aria-label="Close reader">✕</button>
+    </div>
+    <div id="reader-body">
+      <div id="md-content"></div>
+      <iframe id="pdf-viewer" title="PDF Viewer"
+              style="display:none;width:100%;height:100%;border:none"
+              allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FOCUS OVERLAY ══════════════════ -->
+<div id="focus-overlay" role="dialog" aria-modal="true" aria-label="Focus Study Mode">
+
+  <!-- Focus header bar -->
+  <header id="focus-header">
+    <span class="fh-title">🎯 Focus Mode — Study Workspace</span>
+
+    <!-- Layout preset buttons -->
+    <div class="focus-layout-btns" role="group" aria-label="Panel layout">
+      <button class="layout-btn" data-layout="1"    title="Single panel">▣</button>
+      <button class="layout-btn" data-layout="2h"   title="Two panels side-by-side">⬛⬛</button>
+      <button class="layout-btn" data-layout="2v"   title="Two panels stacked">⬓</button>
+      <button class="layout-btn active" data-layout="4" title="Four panels">⊞</button>
+    </div>
+
+    <button class="focus-add-btn" id="focus-add-panel" title="Add a panel (max 4)">
+      ＋ Add Panel
+    </button>
+    <button class="focus-exit-btn" id="focus-exit" aria-label="Exit focus mode">
+      ✕ Exit Focus
+    </button>
+  </header>
+
+  <!-- Panel grid -->
+  <div id="focus-grid" class="layout-4">
+    <!-- Panels injected by JS -->
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

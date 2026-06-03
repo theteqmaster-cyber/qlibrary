@@ -1,0 +1,16 @@
+# Server runtime files
+.qlibrary.pid
+.qlibrary.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env / secrets
+.env
+*.env
+
+# PHP vendor (no composer used)
+vendor/
