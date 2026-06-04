@@ -51,7 +51,7 @@ if ($recursive) {
 foreach ($iter as $file) {
     if (!$file->isFile()) continue;
     $ext = strtolower($file->getExtension());
-    if (!in_array($ext, ALLOWED_EXT)) continue;
+    if ($ext === '') $ext = 'file';
     if ($type && $ext !== $type) continue;
 
     // Skip hidden/metadata paths

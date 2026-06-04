@@ -389,6 +389,7 @@ input,select,textarea { font-family:inherit; }
 }
 .fc-type-badge.md  { background:rgba(34,211,238,.12);  color:var(--teal); border:1px solid rgba(34,211,238,.2); }
 .fc-type-badge.pdf { background:rgba(244,114,182,.12); color:var(--rose); border:1px solid rgba(244,114,182,.2); }
+.fc-type-badge.other { background:rgba(251,191,36,.12); color:var(--amber); border:1px solid rgba(251,191,36,.2); }
 .fc-title {
   font-size:.9rem; font-weight:600; color:var(--text);
   line-height:1.35; flex:1;
@@ -490,6 +491,7 @@ input,select,textarea { font-family:inherit; }
 }
 .reader-badge.md  { background:rgba(34,211,238,.15);  color:var(--teal); }
 .reader-badge.pdf { background:rgba(244,114,182,.15); color:var(--rose); }
+.reader-badge.other { background:rgba(251,191,36,.15); color:var(--amber); }
 .reader-close {
   width:32px; height:32px; border-radius:var(--radius-sm);
   display:grid; place-items:center; color:var(--text2);
@@ -698,6 +700,7 @@ input,select,textarea { font-family:inherit; }
 }
 .pfi-badge.md  { background:rgba(34,211,238,.12);  color:var(--teal); }
 .pfi-badge.pdf { background:rgba(244,114,182,.12); color:var(--rose); }
+.pfi-badge.other { background:rgba(251,191,36,.12); color:var(--amber); }
 .pfi-title {
   flex:1; font-size:.8rem; color:var(--text2);
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;

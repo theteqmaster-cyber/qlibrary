@@ -22,10 +22,7 @@ if (!$real || !is_file($real)) {
 }
 
 $ext = strtolower(pathinfo($real, PATHINFO_EXTENSION));
-if (!in_array($ext, ALLOWED_EXT)) {
-    json_response(['error' => 'File type not allowed'], 403);
-}
-
+if ($ext === '') $ext = 'file';
 // ── PDF: stream directly ──────────────────────────────────────────────────
 if ($ext === 'pdf') {
     $size = filesize($real);
@@ -54,6 +51,13 @@ if ($ext === 'md') {
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
+
+// ── Other files: open in system app ───────────────────────────────────────
+exec('xdg-open ' . escapeshellarg($real) . ' > /dev/null 2>&1 &');
+header('Content-Type: application/json; charset=UTF-8');
+header('Access-Control-Allow-Origin: *');
+echo json_encode(['success' => true, 'message' => 'Opened in external app']);
+exit;
 
 // ── Lightweight Markdown → HTML (no external deps) ───────────────────────
 function markdown_to_html(string $md): string {

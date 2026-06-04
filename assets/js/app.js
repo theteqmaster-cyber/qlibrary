@@ -128,9 +128,10 @@ function renderFiles(files,total){
   files.forEach(f=>DOM.fileGrid.appendChild(buildFileCard(f)));
 }
 function buildFileCard(f){
+  const bType = (f.type==='md'||f.type==='pdf') ? f.type : 'other';
   const card=document.createElement('div'); card.className='file-card ripple';
   card.setAttribute('role','button'); card.setAttribute('tabindex','0');
-  card.innerHTML=`<div class="fc-top"><div class="fc-type-badge ${f.type}">${f.type.toUpperCase()}</div><div class="fc-title">${esc(f.title)}</div></div><div class="fc-folder">📁 ${esc(f.folder)}</div><div class="fc-meta"><span>🗓 ${f.modified_h||''}</span><span>📦 ${f.size_h||''}</span></div><button class="fc-read-btn"><span>${f.type==='pdf'?'📄':'📖'}</span><span>${f.type==='pdf'?'View PDF':'Read Note'}</span></button>`;
+  card.innerHTML=`<div class="fc-top"><div class="fc-type-badge ${bType}">${f.type.toUpperCase()}</div><div class="fc-title">${esc(f.title)}</div></div><div class="fc-folder">📁 ${esc(f.folder)}</div><div class="fc-meta"><span>🗓 ${f.modified_h||''}</span><span>📦 ${f.size_h||''}</span></div><button class="fc-read-btn"><span>${f.type==='pdf'?'📄':f.type==='md'?'📖':'🗂️'}</span><span>${f.type==='pdf'?'View PDF':f.type==='md'?'Read Note':'Open File'}</span></button>`;
   card.querySelector('.fc-read-btn').addEventListener('click',e=>{ e.stopPropagation(); openReader(f.rel_path,f.type,f.title); });
   card.addEventListener('keydown',e=>{ if(e.key==='Enter')openReader(f.rel_path,f.type,f.title); });
   return card;
@@ -157,6 +158,11 @@ function navigateTo(folder,label){ state.folder=folder; state.folderLabel=label;
 
 /* ── Main reader ── */
 async function openReader(path,type,title){
+  if(type !== 'md' && type !== 'pdf') {
+    showToast('Opening in external app...');
+    try { await apiFetch(`${API.read}?path=${enc(path)}`); } catch(e) { showToast('Error: ' + e.message); }
+    return;
+  }
   DOM.readerOverlay.classList.add('open');
   DOM.readerTitle.textContent=title;
   DOM.readerBadge.className=`reader-badge ${type}`; DOM.readerBadge.textContent=type.toUpperCase();
@@ -273,8 +279,9 @@ function buildPanelBrowser(el, p) {
   } else {
     const list = document.createElement('div'); list.className='panel-file-list';
     p.files.forEach(f => {
+      const bType = (f.type==='md'||f.type==='pdf') ? f.type : 'other';
       const item = document.createElement('div'); item.className='panel-file-item';
-      item.innerHTML=`<span class="pfi-badge ${f.type}">${f.type.toUpperCase()}</span><span class="pfi-title">${esc(f.title)}</span><span class="pfi-date">${f.modified_h||''}</span>`;
+      item.innerHTML=`<span class="pfi-badge ${bType}">${f.type.toUpperCase()}</span><span class="pfi-title">${esc(f.title)}</span><span class="pfi-date">${f.modified_h||''}</span>`;
       item.addEventListener('click', () => openFileInPanel(p.id, f.rel_path, f.type, f.title));
       list.appendChild(item);
     });
@@ -318,6 +325,11 @@ function buildPanelReader(el, p) {
 }
 
 async function openFileInPanel(id, path, type, title) {
+  if (type !== 'md' && type !== 'pdf') {
+    showToast('Opening in external app...');
+    try { await apiFetch(`${API.read}?path=${enc(path)}`); } catch(e) { showToast('Error: ' + e.message); }
+    return;
+  }
   const p = focus.panels.find(x => x.id === id);
   if (!p) return;
   p.view = 'reader'; p.filePath = path; p.fileType = type; p.fileTitle = title; p._html = null;
