@@ -9,8 +9,8 @@
   --bg:        #080b12;
   --bg2:       #0d1119;
   --bg3:       #121828;
-  --glass:     rgba(255,255,255,0.04);
-  --glass-b:   rgba(255,255,255,0.08);
+  --glass:     #121828; /* Solid color for performance */
+  --glass-b:   #1a2030;
   --border:    rgba(255,255,255,0.08);
   --border-h:  rgba(255,255,255,0.15);
   --accent:    #6c63ff;
@@ -23,8 +23,8 @@
   --text3:     #475569;
   --radius:    14px;
   --radius-sm: 8px;
-  --shadow:    0 8px 32px rgba(0,0,0,.5);
-  --glow:      0 0 24px rgba(108,99,255,0.25);
+  --shadow:    none; /* Removing shadow for Helifar update */
+  --glow:      none; /* Removing glow for Helifar update */
   --sidebar-w:    280px;
   --sidebar-coll: 64px;
   --topbar-h:     64px;
@@ -244,8 +244,7 @@ input,select,textarea { font-family:inherit; }
 /* ── Topbar ─────────────────────────────────────────────── */
 #topbar {
   height:var(--topbar-h); flex-shrink:0;
-  background:rgba(13,17,25,.8);
-  backdrop-filter:blur(20px);
+  background:#0d1119;
   border-bottom:1px solid var(--border);
   display:flex; align-items:center; gap:12px;
   padding:0 20px;
@@ -452,15 +451,15 @@ input,select,textarea { font-family:inherit; }
   background:var(--glass); border:1px solid var(--border);
   animation:pulse 1.4s ease infinite; height:160px;
 }
+/* Pulse animation disabled for performance */
 @keyframes pulse {
-  0%,100% { opacity:.6; }
-  50%      { opacity:1; }
+  0%,100% { opacity:1; }
 }
 
 /* ── Reader modal ───────────────────────────────────────── */
 #reader-overlay {
   position:fixed; inset:0; z-index:1000;
-  background:rgba(0,0,0,.7); backdrop-filter:blur(8px);
+  background:rgba(0,0,0,.9);
   display:flex; align-items:center; justify-content:center;
   opacity:0; pointer-events:none;
   transition:opacity .3s;

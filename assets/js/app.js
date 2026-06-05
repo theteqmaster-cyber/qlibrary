@@ -29,26 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ── Particle bg ── */
 function initBgCanvas() {
-  const c = $('bg-canvas'), ctx = c.getContext('2d');
-  let W, H, pts = [];
-  const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
-  const mkP = () => ({ x:Math.random()*W, y:Math.random()*H, dx:(Math.random()-.5)*.18, dy:(Math.random()-.5)*.18, r:Math.random()*1.4+.3, a:Math.random()*.4+.1 });
-  resize(); pts = Array.from({length:80}, mkP);
-  (function draw() {
-    ctx.clearRect(0,0,W,H);
-    pts.forEach(p => {
-      p.x=(p.x+p.dx+W)%W; p.y=(p.y+p.dy+H)%H;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(108,99,255,${p.a})`; ctx.fill();
-    });
-    for (let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
-      const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
-      if(d<110){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y);
-        ctx.strokeStyle=`rgba(108,99,255,${.05*(1-d/110)})`; ctx.lineWidth=.5; ctx.stroke(); }
-    }
-    requestAnimationFrame(draw);
-  })();
-  window.addEventListener('resize', resize);
+  // Disabled by Helifar Update for maximum performance
 }
 
 /* ── Stats ── */
@@ -59,7 +40,7 @@ async function loadStats() {
     animCount(DOM.statPdf,d.pdf); animCount(DOM.statFolders,d.folders);
   } catch(e){}
 }
-function animCount(el,n){ if(!el)return; let v=0,step=Math.ceil(n/40); const iv=setInterval(()=>{ v=Math.min(v+step,n); el.textContent=v.toLocaleString(); if(v>=n)clearInterval(iv); },20); }
+function animCount(el,n){ if(!el)return; el.textContent=n.toLocaleString(); }
 
 /* ── Folders ── */
 async function loadFolders() {
@@ -121,15 +102,15 @@ async function loadFiles(resetPage=false) {
   } catch(e){ DOM.fileGrid.innerHTML=`<div class="empty-state"><span class="es-icon">⚠️</span><h3>${e.message}</h3></div>`; }
   finally{ state.loading=false; }
 }
-function showSkeletons(){ DOM.fileGrid.innerHTML=Array(6).fill('<div class="skeleton shimmer"></div>').join(''); DOM.pagination.innerHTML=''; }
+function showSkeletons(){ DOM.fileGrid.innerHTML=Array(6).fill('<div class="skeleton"></div>').join(''); DOM.pagination.innerHTML=''; }
 function renderFiles(files,total){
   if(!files||!files.length){ DOM.fileGrid.innerHTML='<div class="empty-state"><span class="es-icon">📭</span><h3>No documents found</h3><p>Try a different folder or search term.</p></div>'; return; }
-  DOM.fileGrid.className='stagger'; DOM.fileGrid.innerHTML='';
+  DOM.fileGrid.className=''; DOM.fileGrid.innerHTML='';
   files.forEach(f=>DOM.fileGrid.appendChild(buildFileCard(f)));
 }
 function buildFileCard(f){
   const bType = (f.type==='md'||f.type==='pdf') ? f.type : 'other';
-  const card=document.createElement('div'); card.className='file-card ripple';
+  const card=document.createElement('div'); card.className='file-card';
   card.setAttribute('role','button'); card.setAttribute('tabindex','0');
   card.innerHTML=`<div class="fc-top"><div class="fc-type-badge ${bType}">${f.type.toUpperCase()}</div><div class="fc-title">${esc(f.title)}</div></div><div class="fc-folder">📁 ${esc(f.folder)}</div><div class="fc-meta"><span>🗓 ${f.modified_h||''}</span><span>📦 ${f.size_h||''}</span></div><button class="fc-read-btn"><span>${f.type==='pdf'?'📄':f.type==='md'?'📖':'🗂️'}</span><span>${f.type==='pdf'?'View PDF':f.type==='md'?'Read Note':'Open File'}</span></button>`;
   card.querySelector('.fc-read-btn').addEventListener('click',e=>{ e.stopPropagation(); openReader(f.rel_path,f.type,f.title); });

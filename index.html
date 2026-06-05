@@ -6,12 +6,11 @@
   <meta name="description" content="Q-Library — your personal Study Vault reader. Browse, search and read notes and PDFs from Notak's StudyHub.">
   <title>Q-Library | Study Vault Reader</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236c63ff'/><text y='22' x='6' font-size='18'>📚</text></svg>">
 </head>
 <body>
 
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<!-- Canvas removed for Helifar Update -->
 
 <div id="app">
 
@@ -38,11 +37,11 @@
 
     <!-- Navigation tree -->
     <nav class="sidebar-nav">
-      <div id="folder-tree" class="stagger">
+      <div id="folder-tree">
         <div class="nav-section-title">Study Vault</div>
-        <div class="skeleton shimmer" style="height:34px;border-radius:8px;margin-bottom:4px"></div>
-        <div class="skeleton shimmer" style="height:34px;border-radius:8px;margin-bottom:4px;animation-delay:.1s"></div>
-        <div class="skeleton shimmer" style="height:34px;border-radius:8px;margin-bottom:4px;animation-delay:.2s"></div>
+        <div class="skeleton" style="height:34px;border-radius:8px;margin-bottom:4px"></div>
+        <div class="skeleton" style="height:34px;border-radius:8px;margin-bottom:4px"></div>
+        <div class="skeleton" style="height:34px;border-radius:8px;margin-bottom:4px"></div>
       </div>
     </nav>
 
@@ -85,28 +84,28 @@
 
       <!-- Stats bar -->
       <section id="stats-bar" aria-label="Vault statistics">
-        <div class="stat-card" style="animation-delay:.05s">
+        <div class="stat-card">
           <div class="stat-icon purple" aria-hidden="true">📚</div>
           <div>
             <div class="stat-label">Total Documents</div>
             <div class="stat-value" id="stat-total">—</div>
           </div>
         </div>
-        <div class="stat-card" style="animation-delay:.1s">
+        <div class="stat-card">
           <div class="stat-icon teal" aria-hidden="true">📝</div>
           <div>
             <div class="stat-label">Markdown Notes</div>
             <div class="stat-value" id="stat-md">—</div>
           </div>
         </div>
-        <div class="stat-card" style="animation-delay:.15s">
+        <div class="stat-card">
           <div class="stat-icon rose" aria-hidden="true">📄</div>
           <div>
             <div class="stat-label">PDF Documents</div>
             <div class="stat-value" id="stat-pdf">—</div>
           </div>
         </div>
-        <div class="stat-card" style="animation-delay:.2s">
+        <div class="stat-card">
           <div class="stat-icon amber" aria-hidden="true">📁</div>
           <div>
             <div class="stat-label">Study Folders</div>
@@ -123,7 +122,7 @@
             <div class="section-sub" id="section-sub"></div>
           </div>
         </div>
-        <div id="file-grid" class="stagger"></div>
+        <div id="file-grid"></div>
         <nav id="pagination" aria-label="Page navigation"></nav>
       </section>
 
