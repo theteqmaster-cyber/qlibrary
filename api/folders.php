@@ -1,4 +1,6 @@
 <?php
+require_once('/var/www/html/ci_guard.php');
+
 /**
  * api/folders.php
  * Returns the folder tree from StudyVault (top-level folders + sub-type counts).

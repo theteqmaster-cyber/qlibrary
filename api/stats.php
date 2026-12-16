@@ -1,4 +1,6 @@
 <?php
+require_once('/var/www/html/ci_guard.php');
+
 /**
  * api/stats.php
  * Returns aggregate counts for the dashboard header.

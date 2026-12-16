@@ -1,4 +1,6 @@
 <?php
+require_once('/var/www/html/ci_guard.php');
+
 /**
  * api/files.php
  * Returns a paginated list of .md / .pdf files from a given folder path.

@@ -1,4 +1,6 @@
 <?php
+require_once('/var/www/html/ci_guard.php');
+
 // ─── Q-Library Config ────────────────────────────────────────────────────────
 define('VAULT_PATH', '/home/mphatic/StudyVault');
 define('ALLOWED_EXT',  ['md', 'pdf']);

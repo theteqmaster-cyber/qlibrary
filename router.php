@@ -1,4 +1,6 @@
 <?php
+require_once('/var/www/html/ci_guard.php');
+
 /**
  * router.php — PHP built-in server router
  * Routes all requests correctly: API files → php, static files → direct, else → index.html

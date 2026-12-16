@@ -752,7 +752,9 @@ input,select,textarea { font-family:inherit; }
   #sidebar.open { transform:none; box-shadow:4px 0 40px rgba(0,0,0,.6); }
   #sidebar.collapsed { transform:translateX(-100%); }
   .topbar-menu-btn { display:grid; }
-  .topbar-search { width:160px; }
+  #topbar-title { display: none; }
+  #topbar a[href="http://mphatic.local"] { display: none; }
+  .topbar-search { width: auto; flex: 1; min-width: 100px; }
   #stats-bar { grid-template-columns:repeat(2,1fr); }
   #content { padding:16px; }
   #md-content { padding:20px; }
@@ -763,6 +765,6 @@ input,select,textarea { font-family:inherit; }
 @media (max-width:500px) {
   #stats-bar { grid-template-columns:1fr 1fr; }
   #file-grid { grid-template-columns:1fr; }
-  .topbar-search { width:120px; }
+  .topbar-search { width: auto; flex: 1; }
   .filter-chips { display:none; }
 }

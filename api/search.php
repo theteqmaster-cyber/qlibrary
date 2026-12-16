@@ -1,4 +1,6 @@
 <?php
+require_once('/var/www/html/ci_guard.php');
+
 /**
  * api/search.php
  * Full-text search across all .md and .pdf filenames in StudyVault.
