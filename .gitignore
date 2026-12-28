@@ -1,54 +1,9 @@
-# Server runtime files
-.qlibrary.pid
-.qlibrary.log
-
-# OS / editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Env / secrets
-.env
-*.env
-
-# PHP vendor (no composer used)
-vendor/
-
-# --- SilverFox 2026 Repo Hygiene ---
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-id_ed25519*
-credentials.json
-data/mobile_tokens.json
-sync_token.txt
-*.db
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite3
-*.sqlite-wal
-*.sqlite-shm
-node_modules/
-.venv/
-venv/
-venv2/
+data/
 __pycache__/
 *.pyc
-.dart_tool/
-build/
-.gradle/
-.flutter-plugins
-.flutter-plugins-dependencies
-*.apk
-*.AppImage
-*.mp4
-*.mkv
-*.mov
-*.iso
-*.dmg
-*.tar.gz
-*.zip
+*.db*
+*.sqlite*
+.env
+*.log
+*.pdf
+*.epub
