@@ -23,3 +23,7 @@ Q-Library exists as a serene, dedicated reading room that tracks reading progres
 ---
 
 *Q-Library — A Calm Room for Deep Reading.*
+
+---
+
+*Built by **Mphathisi Ndlovu** (`Teqmaster` / `Mphatic`) under **M.P.A.S** · [mphathisi.com](https://mphathisi.com) · [iDevMight29K](https://idevmight29k.vercel.app) · [@theteqmaster-cyber](https://github.com/theteqmaster-cyber)*
